@@ -28,23 +28,23 @@ See what a profile would change, without writing anything:
 | --------------------- | ------------------------------------------------------------------- |
 | `install`             | Pick packs and install them. The default command.                   |
 | `update`              | Update installed packs: files, settings, plugins and skills.        |
-| `update --check`      | Show what an update would change; exit 1 if anything would.         |
+| `update --check`      | Show what an update would change; exit 1 on local changes.          |
 | `status`              | Show installed packs and files edited since install.                |
 | `uninstall <pack...>` | Remove packs: their files, settings entries and `CLAUDE.md` blocks. |
 
 Options:
 
-| Option             | Meaning                                                    |
-| ------------------ | ---------------------------------------------------------- |
-| `--profile <name>` | Start from a profile (install).                            |
-| `--packs a,b`      | Add packs without the picker; installed packs stay.        |
-| `--link`           | Symlink repo files instead of copying (local clone only).  |
-| `--yes`, `-y`      | No prompts: accept defaults, keep local edits.             |
-| `--dry-run`        | Show the plan, write nothing.                              |
-| `--check`          | (update) Show what would change, exit 1 if anything would. |
-| `--help`           | Show help.                                                 |
+| Option             | Meaning                                                   |
+| ------------------ | --------------------------------------------------------- |
+| `--profile <name>` | Start from a profile (install).                           |
+| `--packs a,b`      | Add packs without the picker; installed packs stay.       |
+| `--link`           | Symlink repo files instead of copying (local clone only). |
+| `--yes`, `-y`      | No prompts: accept defaults, keep local edits.            |
+| `--dry-run`        | Show the plan, write nothing.                             |
+| `--check`          | (update) Show what would change, exit 1 on local changes. |
+| `--help`           | Show help.                                                |
 
-Exit codes: 0 success, 1 failure (or `--check` found changes), 2 bad arguments (or no terminal for prompts without `--yes`), 3 refused before any write.
+Exit codes: 0 success, 1 failure (or `--check` found local changes; pending upstream updates alone exit 0), 2 bad arguments (or no terminal for prompts without `--yes`), 3 refused before any write.
 
 ## Packs
 
