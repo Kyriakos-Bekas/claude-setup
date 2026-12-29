@@ -39,7 +39,10 @@ describe("planFileOps", () => {
     expect(ops.map((o) => o.kind)).toEqual(["write"]);
     await applyFileOp(ops[0]!);
     expect(await readFile(dest, "utf8")).toBe("print('v2')\n");
-    expect((await lstat(dest)).mode & 0o777).toBe(0o755);
+    // Windows has no POSIX permission bits, so the mode is only checked on POSIX systems.
+    if (process.platform !== "win32") {
+      expect((await lstat(dest)).mode & 0o777).toBe(0o755);
+    }
     expect(
       await planFileOps({
         claudeDir,
