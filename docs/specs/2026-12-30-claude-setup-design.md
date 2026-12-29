@@ -56,7 +56,6 @@ What exists on the owner's machine today and where it goes.
 | `impeccable` skill, 5 `impeccable-*` agents, its hooks                                                       | upstream                                                              | `skills-impeccable`                                              |
 | `ui-ux-pro-max`, `design`, `design-system`, `brand`, `banner-design`, `slides`, `ui-styling`                 | upstream (claudekit family; exact source repo confirmed during build) | `skills-uiux`                                                    |
 | `~/.claude/agents/cavecrew-builder.md`                                                                       | copy of caveman plugin agent                                          | dropped (the caveman plugin provides it)                         |
-| `dev` skill (work Jira/Figma workflow)                                                                       | own, work-specific                                                    | `local/` overlay                                                 |
 | Sandbox domains for personal projects (project APIs and CDNs, Playwright CDNs)                               | own, project-specific                                                 | `local/` overlay                                                 |
 | `~/.claude/skills/synced/*` (claude.ai synced skills)                                                        | managed by Claude                                                     | out of scope                                                     |
 | Per-project memory under `~/.claude/projects/`                                                               | per project                                                           | out of scope                                                     |
@@ -138,7 +137,7 @@ as pack scalars.
 
 `local/` is gitignored. If it exists, the CLI loads `local/packs/*` and
 `local/profiles/*` as if they were in the repo, marked "local" in the picker. The owner
-keeps the `dev` skill, project sandbox domains and the project `quiet-tests` exception
+keeps project sandbox domains and the project `quiet-tests` exception
 there. `local/` can be a separate private git repository cloned in place.
 
 ### State file
