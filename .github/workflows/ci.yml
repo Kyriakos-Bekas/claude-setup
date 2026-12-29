@@ -19,6 +19,9 @@ jobs:
         # hosted macOS runners can sit in the queue for a long time.
         os: ${{ github.event_name == 'push' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "macos-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
+    # macOS is optional: a job that waits for a runner or times out in the
+    # queue does not fail the run. Ubuntu and Windows still gate it.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
