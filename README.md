@@ -16,11 +16,11 @@ from their upstream sources, never copied into this repository.
 
 Open the picker:
 
-    npx -y github:GITHUB_OWNER/claude-setup
+    npx -y github:Kyriakos-Bekas/claude-setup
 
 See what a profile would change, without writing anything:
 
-    npx -y github:GITHUB_OWNER/claude-setup install --profile kyriakos --dry-run
+    npx -y github:Kyriakos-Bekas/claude-setup install --profile kyriakos --dry-run
 
 ## Commands
 
@@ -105,7 +105,7 @@ Each upstream project has its own license; see its repository.
 
 ## Link mode for maintainers
 
-    git clone https://github.com/GITHUB_OWNER/claude-setup
+    git clone https://github.com/Kyriakos-Bekas/claude-setup
     cd claude-setup
     pnpm install
     node bin/claude-setup.js install --link
