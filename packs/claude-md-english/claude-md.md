@@ -1,0 +1,1 @@
+- Reply language: English, always, including after context compaction. Never switch languages unless I write in another language first.

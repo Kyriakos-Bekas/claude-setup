@@ -1,0 +1,9 @@
+{
+  "id": "claude-md-core",
+  "version": "1.0.0",
+  "group": "rules",
+  "title": "Git: commit often, push once",
+  "description": "Commit as you go; push only when the task is done or when asked.",
+  "default": true,
+  "claudeMd": "claude-md.md"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "plugin-cloudflare",
+  "version": "1.0.0",
+  "group": "plugins",
+  "title": "Cloudflare skills",
+  "description": "Cloudflare Workers, Pages and platform skills.",
+  "default": false,
+  "requires": ["claude"],
+  "plugins": [
+    { "marketplace": "cloudflare/skills", "name": "cloudflare", "plugin": "cloudflare@cloudflare" }
+  ]
+}

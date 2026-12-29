@@ -1,0 +1,1 @@
+- Git: commit as you go, but do not push after each commit. Push once, when the task or milestone is finished or when I ask.

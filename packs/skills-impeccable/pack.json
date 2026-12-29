@@ -1,0 +1,13 @@
+{
+  "id": "skills-impeccable",
+  "version": "1.0.0",
+  "group": "skills",
+  "title": "Impeccable",
+  "description": "Frontend design, critique and polish skill with its agents and design-check hooks (installed by Impeccable's own installer).",
+  "default": false,
+  "requires": ["npx"],
+  "commands": {
+    "install": ["npx", "-y", "impeccable@^4", "install", "--global", "--providers=claude", "-y"],
+    "update": ["npx", "-y", "impeccable@^4", "update"]
+  }
+}

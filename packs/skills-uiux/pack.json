@@ -1,0 +1,24 @@
+{
+  "id": "skills-uiux",
+  "version": "1.0.0",
+  "group": "skills",
+  "title": "UI/UX Pro Max family",
+  "description": "UI/UX design database, design systems, brand, banners, slides and shadcn/Tailwind styling. Pick individual skills.",
+  "default": false,
+  "requires": ["npx"],
+  "skills": [
+    {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "selectable": true,
+      "names": [
+        "ui-ux-pro-max",
+        "design",
+        "design-system",
+        "brand",
+        "banner-design",
+        "slides",
+        "ui-styling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+- A PreToolUse guard (`~/.claude/hooks/guard.py`) blocks destructive commands. When it denies something, do not work around it (no `bash -c`, scripts or other tools to do the same thing); tell me and let me run it.

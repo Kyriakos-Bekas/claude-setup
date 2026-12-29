@@ -1,0 +1,42 @@
+{
+  "id": "broad-permissions",
+  "version": "1.0.0",
+  "group": "settings",
+  "title": "Broad allow list (write, network, package managers)",
+  "description": "Auto-allow file edits (cp, mv, rm, chmod), curl, git, gh, node/python and npm/pnpm/yarn/npx. Pair it with the safety guard.",
+  "default": false,
+  "settings": {
+    "permissions": {
+      "allow": [
+        "Bash(awk *)",
+        "Bash(sed *)",
+        "Bash(tee *)",
+        "Bash(cd *)",
+        "Bash(timeout *)",
+        "Bash(mkdir *)",
+        "Bash(touch *)",
+        "Bash(cp *)",
+        "Bash(mv *)",
+        "Bash(ln *)",
+        "Bash(rm *)",
+        "Bash(chmod *)",
+        "Bash(tar *)",
+        "Bash(unzip *)",
+        "Bash(pkill *)",
+        "Bash(kill *)",
+        "Bash(curl *)",
+        "Bash(git *)",
+        "Bash(gh *)",
+        "Bash(npm *)",
+        "Bash(pnpm *)",
+        "Bash(npx *)",
+        "Bash(yarn *)",
+        "Bash(node *)",
+        "Bash(tsx *)",
+        "Bash(python3 *)",
+        "Bash(python *)",
+        "Read(//tmp/**)"
+      ]
+    }
+  }
+}

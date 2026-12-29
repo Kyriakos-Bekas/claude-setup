@@ -1,0 +1,47 @@
+{
+  "id": "skills-marketing",
+  "version": "1.0.0",
+  "group": "skills",
+  "title": "Marketing skills (Corey Haines)",
+  "description": "SEO, copywriting, pricing, ads, onboarding, emails and other marketing skills. Pick individual skills.",
+  "default": false,
+  "requires": ["npx"],
+  "skills": [
+    {
+      "source": "coreyhaines31/marketingskills",
+      "selectable": true,
+      "names": [
+        "ad-creative",
+        "ads",
+        "ai-seo",
+        "analytics",
+        "community-marketing",
+        "competitor-profiling",
+        "competitors",
+        "content-strategy",
+        "copy-editing",
+        "copywriting",
+        "customer-research",
+        "emails",
+        "events",
+        "link-building",
+        "marketing-council",
+        "marketing-ideas",
+        "marketing-loops",
+        "marketing-plan",
+        "marketing-psychology",
+        "offers",
+        "onboarding",
+        "paywalls",
+        "popups",
+        "pricing",
+        "product-marketing",
+        "programmatic-seo",
+        "reverse-engineer-marketing",
+        "seo-audit",
+        "signup",
+        "site-architecture"
+      ]
+    }
+  ]
+}
