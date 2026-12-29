@@ -1,6 +1,8 @@
 node_modules/
 local/
 docs/plans/
+# New specs stay local; the first spec is already tracked and stays.
+docs/specs/
 coverage/
 *.log
 __pycache__/

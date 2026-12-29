@@ -59,9 +59,14 @@ async function resolveFiles(
   return out;
 }
 
-function printPlan(ctx: Ctx, plan: Plan, fileOps: FileOp[], state: State) {
-  for (const p of plan.desired) ctx.print(`${state.packs[p.id] ? "~" : "+"} ${p.id}`);
+function printPlan(ctx: Ctx, plan: Plan, fileOps: FileOp[], state: State, onlyUpdates: boolean) {
+  for (const p of plan.desired) {
+    const old = state.packs[p.id];
+    if (!old) ctx.print(`+ ${p.id}`);
+    else if (old.version !== p.version) ctx.print(`~ ${p.id} ${old.version} -> ${p.version}`);
+  }
   for (const id of plan.removed) ctx.print(`- ${id}`);
+  if (onlyUpdates) ctx.print("No local changes. Upstream updates:");
   for (const op of fileOps) {
     if (op.kind === "write") ctx.print(`  ${op.link ? "link" : "copy"} ~/.claude/${op.rel}`);
     if (op.kind === "delete") ctx.print(`  delete ~/.claude/${op.rel}`);
@@ -130,11 +135,9 @@ export async function runSync(ctx: Ctx, packs: Pack[], opts: SyncOptions): Promi
     ctx.print("Nothing to change.");
     return 0;
   }
-  printPlan(ctx, plan, fileOps, state);
-  if (opts.check) {
-    const onlyUpdates = isNoop({ ...plan, external: [] }, fileOps);
-    return onlyUpdates ? 0 : 1;
-  }
+  const onlyUpdates = stateSame && isNoop({ ...plan, external: [] }, fileOps);
+  printPlan(ctx, plan, fileOps, state, onlyUpdates);
+  if (opts.check) return onlyUpdates ? 0 : 1;
   if (opts.dryRun) return 0;
   if (!(await ctx.prompter.confirm("Apply these changes?"))) return 0;
 

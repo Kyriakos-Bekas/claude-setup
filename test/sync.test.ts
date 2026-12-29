@@ -197,6 +197,30 @@ describe("runSync", () => {
     expect(out.join("\n")).toContain("CLAUDE.md already has 1 line(s) of guard");
   });
 
+  it("lists no unchanged packs when only upstream updates are pending", async () => {
+    const { ctx, out, packs } = await fixture();
+    await runSync(ctx, packs, opts(["guard", "plugin-sp"]));
+    out.length = 0;
+    const check = { ...opts(["guard", "plugin-sp"]), mode: "update" as const, check: true };
+    expect(await runSync(ctx, packs, check)).toBe(0);
+    expect(out).not.toContain("~ guard");
+    expect(out).not.toContain("~ plugin-sp");
+    expect(out).toContain("No local changes. Upstream updates:");
+    expect(out.join("\n")).toContain("run: claude plugin update sp@sp");
+  });
+
+  it("marks only the packs whose version changed", async () => {
+    const { ctx, out, packs } = await fixture();
+    await runSync(ctx, packs, opts(["guard", "plugin-sp"]));
+    out.length = 0;
+    const bumped = packs.map((p) => (p.id === "guard" ? { ...p, version: "2" } : p));
+    const check = { ...opts(["guard", "plugin-sp"]), mode: "update" as const, check: true };
+    expect(await runSync(ctx, bumped, check)).toBe(1);
+    expect(out).toContain("~ guard 1 -> 2");
+    expect(out.some((l) => l.startsWith("~ plugin-sp"))).toBe(false);
+    expect(out).not.toContain("No local changes. Upstream updates:");
+  });
+
   it("dry run writes nothing", async () => {
     const { ctx, packs } = await fixture();
     expect(await runSync(ctx, packs, { ...opts(["guard"]), dryRun: true })).toBe(0);
