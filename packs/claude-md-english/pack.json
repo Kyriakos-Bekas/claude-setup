@@ -1,0 +1,9 @@
+{
+  "id": "claude-md-english",
+  "version": "1.0.0",
+  "group": "rules",
+  "title": "Always reply in English",
+  "description": "Reply in English, also after context compaction, unless you write in another language first.",
+  "default": false,
+  "claudeMd": "claude-md.md"
+}

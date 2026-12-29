@@ -1,0 +1,42 @@
+{
+  "id": "sandbox",
+  "version": "1.0.0",
+  "group": "settings",
+  "title": "Bash sandbox",
+  "description": "Run Bash in the OS sandbox with package registries, GitHub and fonts reachable; dev servers, builds, docker, gh and git push run outside it.",
+  "default": true,
+  "settings": {
+    "sandbox": {
+      "enabled": true,
+      "autoAllowBashIfSandboxed": true,
+      "allowUnsandboxedCommands": true,
+      "network": {
+        "allowedDomains": [
+          "registry.npmjs.org",
+          "*.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org",
+          "github.com",
+          "*.github.com",
+          "*.githubusercontent.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "allowLocalBinding": true
+      },
+      "filesystem": { "allowWrite": ["~/.local/share/pnpm", "~/.npm", "~/.cache"] },
+      "excludedCommands": [
+        "docker *",
+        "gh *",
+        "git push *",
+        "pnpm dev*",
+        "pnpm build*",
+        "pnpm start*",
+        "npm run dev*",
+        "npm run build*",
+        "npm run start*",
+        "npx next *"
+      ]
+    }
+  }
+}

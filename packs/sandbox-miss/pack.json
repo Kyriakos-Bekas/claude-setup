@@ -1,0 +1,41 @@
+{
+  "id": "sandbox-miss",
+  "version": "1.0.0",
+  "group": "safety",
+  "title": "Sandbox miss hints",
+  "description": "When the sandbox blocks a host or path, tell you and suggest the exact settings entry. Never edits settings itself.",
+  "default": true,
+  "requires": ["python3"],
+  "files": [
+    { "from": "files/sandbox-miss.py", "to": "hooks/sandbox-miss.py", "mode": "755" },
+    { "from": "files/sandbox_miss_test.py", "to": "hooks/sandbox_miss_test.py", "mode": "755" }
+  ],
+  "settings": {
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 -I ~/.claude/hooks/sandbox-miss.py",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "PostToolUseFailure": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 -I ~/.claude/hooks/sandbox-miss.py",
+              "timeout": 10
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

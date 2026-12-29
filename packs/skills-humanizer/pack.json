@@ -1,0 +1,10 @@
+{
+  "id": "skills-humanizer",
+  "version": "1.0.0",
+  "group": "skills",
+  "title": "Humanizer",
+  "description": "Rewrite AI-sounding text so it reads like the writer.",
+  "default": false,
+  "requires": ["npx"],
+  "skills": [{ "source": "blader/humanizer", "names": ["humanizer"] }]
+}

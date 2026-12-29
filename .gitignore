@@ -1,0 +1,7 @@
+node_modules/
+local/
+docs/plans/
+coverage/
+*.log
+__pycache__/
+.superpowers/

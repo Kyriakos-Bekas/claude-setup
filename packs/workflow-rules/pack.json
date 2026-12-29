@@ -1,0 +1,9 @@
+{
+  "id": "workflow-rules",
+  "version": "1.0.0",
+  "group": "rules",
+  "title": "Agent workflow rules",
+  "description": "One plain command per Bash call, declare the loop first, review before finishing, keep a session handoff note.",
+  "default": false,
+  "claudeMd": "claude-md.md"
+}

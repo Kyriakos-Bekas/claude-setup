@@ -1,0 +1,6 @@
+- Declare the loop (steps and exit condition) before starting any task.
+- Shell commands: one plain command per Bash call, so permission allow rules match. No `cd` prefix, shell variables, loops, `$(...)` or heredocs. Edit files with the editor tools.
+- Find code with a search first. Read files over 500 lines in parts, never whole.
+- Before saying a task is done, run the project's checks and a code review; fix critical and high findings, and show minor ones to me.
+- Keep a short "session handoff" note in the project's tracker file (work in flight, pending steps, lessons) at every task boundary, so work resumes cleanly after context compaction.
+- Commits: Conventional Commits, `type(scope): short message`.

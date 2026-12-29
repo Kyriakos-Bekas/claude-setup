@@ -1,0 +1,10 @@
+{
+  "id": "skills-find-skills",
+  "version": "1.0.0",
+  "group": "skills",
+  "title": "Find skills",
+  "description": "Helps discover and install more agent skills.",
+  "default": false,
+  "requires": ["npx"],
+  "skills": [{ "source": "vercel-labs/skills", "names": ["find-skills"] }]
+}

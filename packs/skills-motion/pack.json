@@ -1,0 +1,35 @@
+{
+  "id": "skills-motion",
+  "version": "1.0.0",
+  "group": "skills",
+  "title": "Motion and design engineering (Emil Kowalski)",
+  "description": "Animation, gestures, Apple-style design, UI polish and Swift skills. Pick individual skills.",
+  "default": false,
+  "requires": ["npx"],
+  "skills": [
+    {
+      "source": "emilkowalski/skills",
+      "selectable": true,
+      "names": [
+        "animate",
+        "animate-expo",
+        "animation-performance",
+        "animation-vocabulary",
+        "apple-design",
+        "ask-sonner",
+        "break-ui",
+        "choreograph",
+        "emil-design-eng",
+        "find-animation-opportunities",
+        "gestures",
+        "improve-animations",
+        "mobile-native",
+        "pick-ui-library",
+        "prototype",
+        "remove-animations",
+        "review-animations",
+        "write-swift"
+      ]
+    }
+  ]
+}

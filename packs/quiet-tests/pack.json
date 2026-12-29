@@ -1,0 +1,20 @@
+{
+  "id": "quiet-tests",
+  "version": "1.0.0",
+  "group": "safety",
+  "title": "Quiet test and build output",
+  "description": "Keeps only the last 80 lines of npm/pnpm/yarn test and build output so long logs stay out of the context.",
+  "default": false,
+  "requires": ["jq"],
+  "files": [{ "from": "files/quiet-tests.sh", "to": "hooks/quiet-tests.sh", "mode": "755" }],
+  "settings": {
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [{ "type": "command", "command": "~/.claude/hooks/quiet-tests.sh" }]
+        }
+      ]
+    }
+  }
+}

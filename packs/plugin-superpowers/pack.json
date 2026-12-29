@@ -1,0 +1,16 @@
+{
+  "id": "plugin-superpowers",
+  "version": "1.0.0",
+  "group": "plugins",
+  "title": "Superpowers",
+  "description": "Process skills: brainstorming, plans, TDD, systematic debugging, code review, subagent-driven development.",
+  "default": true,
+  "requires": ["claude"],
+  "plugins": [
+    {
+      "marketplace": "obra/superpowers-marketplace",
+      "name": "superpowers-marketplace",
+      "plugin": "superpowers@superpowers-marketplace"
+    }
+  ]
+}

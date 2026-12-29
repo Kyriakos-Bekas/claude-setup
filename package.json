@@ -1,0 +1,41 @@
+{
+  "name": "claude-setup",
+  "version": "0.1.0",
+  "description": "Opt-in installer for a Claude Code setup: hooks, settings, CLAUDE.md rules, plugins and skills.",
+  "type": "module",
+  "packageManager": "pnpm@10.30.0",
+  "license": "MIT",
+  "bin": {
+    "claude-setup": "bin/claude-setup.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "packs",
+    "profiles"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "claude-setup": "node bin/claude-setup.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "hygiene": "tsx scripts/hygiene.ts",
+    "test:py": "python3 packs/safety-guard/files/guard_test.py && python3 packs/sandbox-miss/files/sandbox_miss_test.py"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "diff": "^8.0.4",
+    "tsx": "^4.23.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

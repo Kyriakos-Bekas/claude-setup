@@ -1,0 +1,12 @@
+{
+  "id": "plugin-caveman",
+  "version": "1.0.0",
+  "group": "plugins",
+  "title": "Caveman",
+  "description": "Terse reply mode that cuts output tokens, plus small investigator, builder and reviewer agents.",
+  "default": false,
+  "requires": ["claude"],
+  "plugins": [
+    { "marketplace": "JuliusBrussee/caveman", "name": "caveman", "plugin": "caveman@caveman" }
+  ]
+}
